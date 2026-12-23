@@ -1,6 +1,6 @@
 # Spread Comparative Statics in Finite-Horizon Portfolio Choice with Constant Relative Risk Aversion and Consumption
 
-Jintao Li (2026), arXiv:2612.37101 (q-fin.MF).
+Jintao Li (2026), [arXiv:2612.37101](https://arxiv.org/abs/2612.37101) (q-fin.MF).
 
 All inputs are the model parameters of Sections 9.1-9.4; no market data are used. The
 ancillary files of the paper (numerical routines, symbolic script, Supplementary Tables
@@ -124,7 +124,14 @@ needs refinement. The two sell-side numbers that differ are round-off quantities
 Rerunning the whole screen with sigma scaled by 1 + k·1e-15, k in {-2, ..., 5} without 0
 (`exp4_roundoff_sensitivity.csv`), gives 88 to 92 positive statistics and maxima from
 1.8e-9 to 8.0e-9. Both ranges contain the paper's values. The retained draws, the buy-side
-maximum and the count above 1e-8 do not change.
+maximum and the count above 1e-8 do not change. The split of the sell maxima between the
+common no-buy layer and dates with one finite buy boundary also varies (8 to 15 draws in
+the common layer), so the exact match of 9 / 90 is not robust to round-off.
+
+Draw by draw, `exp4_screen_draws.csv` was compared with the ancillary record
+`crra_sharpness_validated_screen.csv`: the retained draws and their parameters coincide, all
+69 buy statistics agree within 6e-9, and all 99 sell statistics agree within 8e-9. The dates
+of the sell maxima often differ, because the maximum is taken over values at round-off level.
 
 ## Symbolic verification of the algebraic identities underlying the marginal comparison, purchase elimination, and barrier constructions
 
@@ -165,6 +172,9 @@ ancillary routines `crra_free_boundaries.py`, `search_crra_sharpness.py` and
 - The common no-buy layer is the set of dates tau <= tau_0(1.01).
 - Screen: seed 20260812, sampling order, R below one for even draws and above one for odd
   draws, the 241-node grid, the time-step rule and the refinement grids.
+- Screen eligibility: the truncation margins are applied to the xi-coordinate of the
+  bid-unit boundary on both sides. The ancillary search routine applies them to the
+  ask-unit buy boundary for R > 1; the retained buy draws and their statistics agree.
 - Screen classification: the locations of the sell maxima and the horizons with two finite
   buy boundaries are classified by the analytical cutoffs log(theta)/(alpha-r), which gives
   the paper's 9 / 90 / 43. Classifying by the computed estimates on the truncated grid gives

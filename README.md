@@ -1,6 +1,6 @@
 # Spread Comparative Statics in Finite-Horizon Portfolio Choice with Constant Relative Risk Aversion and Consumption
 
-Jintao Li (2026), arXiv:2612.37101 (q-fin.MF).
+Jintao Li (2026), [arXiv:2612.37101](https://arxiv.org/abs/2612.37101) (q-fin.MF).
 
 Replication of the numerical study (Section 9) and of the algebraic identities behind the
 comparison and barrier proofs. The problem is a finite-horizon CRRA investment-consumption
@@ -19,6 +19,9 @@ Findings and the comparison with the paper are in `results/RESULTS.md`.
 - `results/` tables, metrics, figures and `RESULTS.md`
 
 ## Setup
+
+Python 3.12 with the pinned library versions. Some statistics of Sections 9.3 and 9.4 are at
+floating-point round-off level and can change with other versions or platforms.
 
 ```
 pip install -r requirements.txt
