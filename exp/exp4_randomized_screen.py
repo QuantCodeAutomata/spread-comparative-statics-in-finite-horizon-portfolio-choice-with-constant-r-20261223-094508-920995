@@ -66,7 +66,9 @@ def comparison_rows(summary: dict) -> list[dict]:
          config.PAPER_SCREEN_SELL_TWO_FINITE, "sell_horizons_with_two_finite", 0.0),
     )
     return [
-        reporting.comparison_row(metric, setting, paper, summary[key], rounding)
+        reporting.count_row(metric, setting, paper, summary[key])
+        if isinstance(paper, int)
+        else reporting.comparison_row(metric, setting, paper, summary[key], rounding)
         for metric, setting, paper, key, rounding in items
     ]
 

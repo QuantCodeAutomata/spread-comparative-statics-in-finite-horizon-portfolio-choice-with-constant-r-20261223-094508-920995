@@ -3,7 +3,7 @@ retained draws,all,168,168,reproduced
 eligible draws,R > 1,69,69,reproduced
 largest signed decrease of the buy boundary,R > 1,-0.00281,-0.002811860798,reproduced
 eligible draws,R < 1,99,99,reproduced
-positive statistics,R < 1,91,89,reproduced
+positive statistics,R < 1,91,89,not reproduced
 largest increase of the sell boundary,R < 1,7.84e-09,3.546720251e-09,not reproduced
 statistics above 1e-8,all,0,0,reproduced
 maxima in the common no-buy layer,R < 1,9,9,reproduced

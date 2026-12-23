@@ -151,11 +151,15 @@ def comparison_rows(results: dict) -> list[dict]:
         reporting.comparison_row(
             "largest last-buy time gap (years)", "15 calibrations", config.PAPER_LAST_BUY_GAP,
             max(r["max_last_buy_gap_years"] for r in diagnostic), 5.0e-5),
+        reporting.comparison_row(
+            "largest sell-ratio difference in the common no-buy layer (bound)", "theta=1.01 vs 1.07",
+            config.PAPER_NO_BUY_SELL_DIFFERENCE,
+            max(r["max_sell_difference_in_layer"] for r in diagnostic), 5.0e-13),
     ]
     for row in diagnostic:
-        rows.append(reporting.comparison_row(
+        rows.append(reporting.count_row(
             "common no-buy layer dates", f"R={row['risk_aversion']:g}",
-            config.PAPER_NO_BUY_DATES, row["common_no_buy_dates"], 0.0))
+            config.PAPER_NO_BUY_DATES, row["common_no_buy_dates"]))
     return rows
 
 

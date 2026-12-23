@@ -91,6 +91,11 @@ def test_verdict_thresholds(measured, paper, expected):
     assert reporting.verdict(measured, paper) == expected
 
 
+def test_count_verdict_requires_an_exact_match():
+    assert reporting.count_row("m", "s", 91, 89)["verdict"] == reporting.NOT_REPRODUCED
+    assert reporting.count_row("m", "s", 91, 91)["verdict"] == reporting.REPRODUCED
+
+
 def test_verdict_accepts_the_rounding_of_a_zero():
     assert reporting.verdict(0.0, config.PAPER_BUY_ORDER_VIOLATION) == reporting.REPRODUCED
 

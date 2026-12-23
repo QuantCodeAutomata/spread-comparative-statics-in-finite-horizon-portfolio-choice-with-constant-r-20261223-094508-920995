@@ -44,6 +44,17 @@ def comparison_row(
     }
 
 
+def count_row(metric: str, setting: str, paper: int, measured: int) -> dict:
+    """Comparison of an exact count: any difference is a failure to reproduce it."""
+    return {
+        "metric": metric,
+        "setting": setting,
+        "paper": paper,
+        "replication": measured,
+        "verdict": REPRODUCED if measured == paper else NOT_REPRODUCED,
+    }
+
+
 def save_table(rows: list[dict], name: str, directory: Path = config.RESULTS_DIR) -> Path:
     """Write an aggregate table as CSV."""
     if not rows:

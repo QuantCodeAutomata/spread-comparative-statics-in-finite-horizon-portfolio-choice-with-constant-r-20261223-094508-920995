@@ -19,6 +19,7 @@ largest Merton-bound discrepancy,15 calibrations,0.000124,0.000124185151,reprodu
 largest sell-side order departure,adjacent spreads,8.66e-11,5.224087829e-11,partially reproduced
 largest buy-side order departure,adjacent spreads,0,0,reproduced
 largest last-buy time gap (years),15 calibrations,0.0205,0.02051689408,reproduced
+largest sell-ratio difference in the common no-buy layer (bound),theta=1.01 vs 1.07,9e-12,8.701928067e-12,reproduced
 common no-buy layer dates,R=0.5,298,298,reproduced
 common no-buy layer dates,R=1,298,298,reproduced
 common no-buy layer dates,R=3,298,298,reproduced

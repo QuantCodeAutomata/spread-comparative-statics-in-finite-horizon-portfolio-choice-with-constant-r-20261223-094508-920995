@@ -79,8 +79,9 @@ def plot_trigger_paths(
         axis.set_title(rf"$R={risk:g}$")
         axis.set_xlabel(r"time to maturity $\tau$ (years)")
         axis.set_ylabel("risky share")
-        axis.legend(fontsize=7, loc="center right")
     figure.tight_layout()
+    figure.legend(*axes[0].get_legend_handles_labels(), fontsize=8, loc="upper center",
+                  bbox_to_anchor=(0.5, 0.0), ncol=5)
     _save(figure, path)
 
 
