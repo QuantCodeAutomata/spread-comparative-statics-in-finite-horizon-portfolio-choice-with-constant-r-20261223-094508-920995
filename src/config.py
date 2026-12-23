@@ -59,6 +59,22 @@ LOG_UTILITY_TOLERANCE = 1.0e-10
 CUTOFF_EXCLUSION = 0.06
 # Times to maturity, years, at which path values are tabulated (Section 9.2).
 PATH_TABLE_TAUS = (0.0, 0.5, 1.0, 1.25, 1.5, 1.75, 2.0)
+# zeta_b at theta = 1.07: (tau in years, value at R = 0.5, 1, 3); approximate, Section 9.2, Figure 2.
+PAPER_ZETA_VALUES = (
+    (1.0, 0.58, 0.78, 0.92),
+    (1.25, 0.15, 0.57, 0.86),
+    (1.5, -0.08, 0.44, 0.82),
+    (1.75, -0.20, 0.37, 0.80),
+    (2.0, -0.29, 0.32, 0.78),
+)
+# Times to maturity of the approximate trigger values at theta = 1.01, years (Section 9.2, Figure 1).
+PAPER_TRIGGER_TAUS = (0.0, 0.5, 1.0, 1.5, 2.0)
+# (R, sell shares, buy shares) at those times; dimensionless, Section 9.2, Figure 1.
+PAPER_TRIGGER_VALUES = (
+    (0.5, (4.0, 4.55, 4.7, 4.8, 4.9), (0.0, 2.3, 2.5, 2.6, 2.6)),
+    (1.0, (2.05, 2.08, 2.1, 2.1, 2.1), (0.0, 1.2, 1.3, 1.4, 1.4)),
+    (3.0, (0.67, 0.67, 0.67, 0.67, 0.67), (0.0, 0.40, 0.44, 0.46, 0.48)),
+)
 
 # Randomized screen (Section 9.4) -------------------------------------------
 # Number of parameter draws (Section 9.4).
@@ -105,6 +121,10 @@ REFINEMENT_CFL = 0.30
 REFINEMENT_MIN_STEPS = 1200
 # Worker processes of the screen; numerical constant.
 SCREEN_WORKERS = 4
+# Relative perturbations of sigma, in units of the last-digit scale below, used to measure the
+# floating-point sensitivity of statistics of order 1e-9 (not specified in the paper).
+ROUNDOFF_PERTURBATIONS = (-2, -1, 1, 2, 3, 4, 5)
+ROUNDOFF_SCALE = 1.0e-15
 
 # Values reported in the paper ----------------------------------------------
 # Largest coarse-to-fine boundary changes at theta=1.05, tau=1.5 (Section 9.1).
@@ -192,5 +212,7 @@ VERDICT_MATERIAL = 0.50
 # Rounding half-units of the printed Table 2 shares and of Supplementary Table S4 values.
 TABLE2_ROUNDING = 5.0e-4
 PATH_VALUE_ROUNDING = 5.0e-5
+# Rounding half-unit of the two-decimal values of Figures 1 and 2.
+FIGURE_ROUNDING = 5.0e-3
 # Spatial node counts of the refinement ladder at FINE_STEPS; not specified in the paper.
 REFINEMENT_LADDER_NODES = (151, 301, 601, 1201)

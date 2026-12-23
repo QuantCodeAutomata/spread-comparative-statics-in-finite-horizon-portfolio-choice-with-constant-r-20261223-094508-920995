@@ -9,10 +9,12 @@ import numpy as np
 
 from src import config, diagnostics, plots, reporting
 from src.model import (
+    Market,
     benchmark_market,
     critical_spread,
     excess_return,
     merton_share,
+    perturbed_market,
     risky_share,
     separation_threshold,
 )
@@ -157,18 +159,39 @@ def comparison_rows(results: dict) -> list[dict]:
     return rows
 
 
+def solve_calibrations(
+    market: Market, nodes: int, steps: int, record_residual: bool
+) -> dict[tuple[float, float], BoundaryPaths]:
+    """The fifteen (R, theta) solutions of one market."""
+    return {
+        (risk, theta): solve(risk, theta, market, nodes, steps, record_residual=record_residual)
+        for risk in config.RISK_AVERSIONS
+        for theta in config.SPREAD_RATIOS
+    }
+
+
+def roundoff_rows(nodes: int, steps: int, factors: tuple[int, ...]) -> list[dict]:
+    """Order departures after relative perturbations of sigma of order 1e-15."""
+    rows = []
+    for factor in factors:
+        relative = factor * config.ROUNDOFF_SCALE
+        market = perturbed_market(benchmark_market(), relative)
+        diagnostic = diagnostic_rows(solve_calibrations(market, nodes, steps, False))
+        rows.append({
+            "relative_perturbation": relative,
+            "max_sell_order_violation": max(r["max_sell_order_violation"] for r in diagnostic),
+            "max_buy_order_violation": max(r["max_buy_order_violation"] for r in diagnostic),
+        })
+    return rows
+
+
 def run(
     nodes: int = config.FINE_NODES,
     steps: int = config.FINE_STEPS,
     record_residual: bool = True,
 ) -> dict:
     """Solve the fifteen (R, theta) calibrations and collect Table 2 and diagnostics."""
-    market = benchmark_market()
-    solutions = {
-        (risk, theta): solve(risk, theta, market, nodes, steps, record_residual=record_residual)
-        for risk in config.RISK_AVERSIONS
-        for theta in config.SPREAD_RATIOS
-    }
+    solutions = solve_calibrations(benchmark_market(), nodes, steps, record_residual)
     responses = [response_row(paths, config.EVALUATION_TAU) for paths in solutions.values()]
     results = {
         "solutions": solutions,
@@ -198,6 +221,8 @@ def main() -> None:
     reporting.save_table(results["separation"], "exp3_separation")
     reporting.save_table(results["diagnostics"], "exp3_diagnostics")
     reporting.save_table(results["comparison"], "exp3_comparison")
+    roundoff = roundoff_rows(config.FINE_NODES, config.FINE_STEPS, config.ROUNDOFF_PERTURBATIONS)
+    reporting.save_table(roundoff, "exp3_roundoff_sensitivity")
     reporting.save_metrics(
         {
             "max_merton_violation": max(r["max_merton_violation"] for r in results["diagnostics"]),
@@ -224,6 +249,7 @@ def main() -> None:
     reporting.print_table(results["changes"], "Percentage changes")
     reporting.print_table(results["separation"], "Sell-boundary separation")
     reporting.print_table(results["diagnostics"], "Diagnostics")
+    reporting.print_table(roundoff, "Round-off sensitivity")
     reporting.print_table(results["comparison"], "Comparison with the paper")
 
 

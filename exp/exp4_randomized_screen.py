@@ -8,6 +8,7 @@ from collections import Counter
 
 from data.generate_synthetic import generate_draws
 from src import config, plots, reporting, screen
+from src.model import ScreenDraw, perturbed_market
 
 
 def draw_count_rows(records: list[dict]) -> list[dict]:
@@ -70,6 +71,22 @@ def comparison_rows(summary: dict) -> list[dict]:
     ]
 
 
+def roundoff_rows(
+    draws: list[ScreenDraw], grid: screen.ScreenGrid, workers: int, factors: tuple[int, ...]
+) -> list[dict]:
+    """Screen statistics after relative perturbations of sigma of order 1e-15."""
+    keys = ("retained", "buy_maximum", "sell_positive", "sell_maximum",
+            "sell_max_in_common_no_buy", "sell_max_one_finite", "above_threshold")
+    rows = []
+    for factor in factors:
+        relative = factor * config.ROUNDOFF_SCALE
+        perturbed = [d._replace(market=perturbed_market(d.market, relative)) for d in draws]
+        records = screen.run_screen(perturbed, grid, workers)
+        summary = screen.summarize_screen(records, config.REFINEMENT_THRESHOLD)
+        rows.append({"relative_perturbation": relative, **{key: summary[key] for key in keys}})
+    return rows
+
+
 def run(
     count: int = config.SCREEN_DRAWS,
     workers: int = config.SCREEN_WORKERS,
@@ -84,6 +101,7 @@ def run(
         "records": records,
         "summary": summary,
         "refinement": screen.refine_cases(records, draws),
+        "roundoff": roundoff_rows(draws, grid, workers, config.ROUNDOFF_PERTURBATIONS),
         "comparison": comparison_rows(summary),
     }
 
@@ -99,6 +117,7 @@ def main() -> None:
     reporting.save_table(draw_count_rows(results["records"]), "exp4_by_risk_aversion")
     reporting.save_table(location_rows(results["records"]), "exp4_maximum_locations")
     reporting.save_table(results["comparison"], "exp4_comparison")
+    reporting.save_table(results["roundoff"], "exp4_roundoff_sensitivity")
     reporting.save_metrics(
         {"draws": arguments.draws, **results["summary"],
          "refined_cases": len({r["draw"] for r in results["refinement"]}),
@@ -109,6 +128,7 @@ def main() -> None:
         results["records"], config.REFINEMENT_THRESHOLD,
         config.RESULTS_DIR / "exp4_screen_statistics.png")
     reporting.print_table(location_rows(results["records"]), "Location of the sell-side maxima")
+    reporting.print_table(results["roundoff"], "Round-off sensitivity")
     reporting.print_table(results["comparison"], "Randomized screen (Section 9.4)")
 
 

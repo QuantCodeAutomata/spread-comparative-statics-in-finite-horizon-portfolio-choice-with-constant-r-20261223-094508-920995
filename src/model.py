@@ -104,3 +104,8 @@ def bank_only_value(tau: float, gamma: float, market: Market) -> float:
         return scaled_value(gamma) / gamma
     step = config.LOG_UTILITY_GAMMA_STEP
     return (scaled_value(step) - scaled_value(-step)) / (2.0 * step)
+
+
+def perturbed_market(market: Market, relative: float) -> Market:
+    """Market with sigma scaled by 1 + relative (floating-point sensitivity checks)."""
+    return market._replace(sigma=market.sigma * (1.0 + relative))

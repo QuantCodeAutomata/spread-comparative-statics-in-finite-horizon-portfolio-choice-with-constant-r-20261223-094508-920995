@@ -74,5 +74,50 @@ sell share,"R=3, theta=1.07, tau=1.75",0.6756,0.6755722576,reproduced
 buy share,"R=3, theta=1.07, tau=1.75",0.2081,0.208064892,reproduced
 sell share,"R=3, theta=1.07, tau=2.0",0.6756,0.6755949231,reproduced
 buy share,"R=3, theta=1.07, tau=2.0",0.2252,0.2251575732,reproduced
+zeta_b (Figure 2),"R=0.5, theta=1.07, tau=1.0",0.58,0.557103745,reproduced
+zeta_b (Figure 2),"R=1, theta=1.07, tau=1.0",0.78,0.7805468422,reproduced
+zeta_b (Figure 2),"R=3, theta=1.07, tau=1.0",0.92,0.9272239725,reproduced
+zeta_b (Figure 2),"R=0.5, theta=1.07, tau=1.25",0.15,0.1323350602,partially reproduced
+zeta_b (Figure 2),"R=1, theta=1.07, tau=1.25",0.57,0.5648205481,reproduced
+zeta_b (Figure 2),"R=3, theta=1.07, tau=1.25",0.86,0.8574727242,reproduced
+zeta_b (Figure 2),"R=0.5, theta=1.07, tau=1.5",-0.08,-0.08574929572,reproduced
+zeta_b (Figure 2),"R=1, theta=1.07, tau=1.5",0.44,0.4426798353,reproduced
+zeta_b (Figure 2),"R=3, theta=1.07, tau=1.5",0.82,0.8166185769,reproduced
+zeta_b (Figure 2),"R=0.5, theta=1.07, tau=1.75",-0.2,-0.2048530628,reproduced
+zeta_b (Figure 2),"R=1, theta=1.07, tau=1.75",0.37,0.3697484764,reproduced
+zeta_b (Figure 2),"R=3, theta=1.07, tau=1.75",0.8,0.791935108,reproduced
+zeta_b (Figure 2),"R=0.5, theta=1.07, tau=2.0",-0.29,-0.2971077915,reproduced
+zeta_b (Figure 2),"R=1, theta=1.07, tau=2.0",0.32,0.3195149336,reproduced
+zeta_b (Figure 2),"R=3, theta=1.07, tau=2.0",0.78,0.7748424268,reproduced
+sell share (Figure 1),"R=0.5, theta=1.01, tau=0.0",4,3.998014024,reproduced
+buy share (Figure 1),"R=0.5, theta=1.01, tau=0.0",0,0,reproduced
+sell share (Figure 1),"R=0.5, theta=1.01, tau=0.5",4.55,4.533774633,reproduced
+buy share (Figure 1),"R=0.5, theta=1.01, tau=0.5",2.3,2.288815782,reproduced
+sell share (Figure 1),"R=0.5, theta=1.01, tau=1.0",4.7,4.678006428,reproduced
+buy share (Figure 1),"R=0.5, theta=1.01, tau=1.0",2.5,2.479410188,reproduced
+sell share (Figure 1),"R=0.5, theta=1.01, tau=1.5",4.8,4.772175053,reproduced
+buy share (Figure 1),"R=0.5, theta=1.01, tau=1.5",2.6,2.571345647,reproduced
+sell share (Figure 1),"R=0.5, theta=1.01, tau=2.0",4.9,4.834563431,reproduced
+buy share (Figure 1),"R=0.5, theta=1.01, tau=2.0",2.6,2.632635144,reproduced
+sell share (Figure 1),"R=1, theta=1.01, tau=0.0",2.05,1.999719631,reproduced
+buy share (Figure 1),"R=1, theta=1.01, tau=0.0",0,0,reproduced
+sell share (Figure 1),"R=1, theta=1.01, tau=0.5",2.08,2.066347569,reproduced
+buy share (Figure 1),"R=1, theta=1.01, tau=0.5",1.2,1.218939897,reproduced
+sell share (Figure 1),"R=1, theta=1.01, tau=1.0",2.1,2.070102785,reproduced
+buy share (Figure 1),"R=1, theta=1.01, tau=1.0",1.3,1.319362991,reproduced
+sell share (Figure 1),"R=1, theta=1.01, tau=1.5",2.1,2.082833898,reproduced
+buy share (Figure 1),"R=1, theta=1.01, tau=1.5",1.4,1.383156254,reproduced
+sell share (Figure 1),"R=1, theta=1.01, tau=2.0",2.1,2.101807568,reproduced
+buy share (Figure 1),"R=1, theta=1.01, tau=2.0",1.4,1.427501545,reproduced
+sell share (Figure 1),"R=3, theta=1.01, tau=0.0",0.67,0.6666154291,reproduced
+buy share (Figure 1),"R=3, theta=1.01, tau=0.0",0,0,reproduced
+sell share (Figure 1),"R=3, theta=1.01, tau=0.5",0.67,0.6753044486,reproduced
+buy share (Figure 1),"R=3, theta=1.01, tau=0.5",0.4,0.4074062832,reproduced
+sell share (Figure 1),"R=3, theta=1.01, tau=1.0",0.67,0.6754594177,reproduced
+buy share (Figure 1),"R=3, theta=1.01, tau=1.0",0.44,0.4413051133,reproduced
+sell share (Figure 1),"R=3, theta=1.01, tau=1.5",0.67,0.6755437809,reproduced
+buy share (Figure 1),"R=3, theta=1.01, tau=1.5",0.46,0.4628407901,reproduced
+sell share (Figure 1),"R=3, theta=1.01, tau=2.0",0.67,0.6755949231,reproduced
+buy share (Figure 1),"R=3, theta=1.01, tau=2.0",0.48,0.4778505884,reproduced
 "max sell-share difference, coarse vs fine",full horizon,0.0412,0.04116693576,reproduced
 "max buy-share difference, coarse vs fine",outside cutoff neighborhoods,0.0393,0.03929360755,reproduced

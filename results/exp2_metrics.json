@@ -3,5 +3,6 @@
   "max_buy_share_difference": 0.03929360755409306,
   "finite_buy_dates_before_cutoff": 0,
   "max_buy_share_above_merton": 0.0,
-  "max_sell_share_below_merton": 0.001985975901519055
+  "max_sell_share_below_merton": 0.001985975901519055,
+  "max_sell_share_below_merton_buying": 0.0
 }

@@ -49,6 +49,8 @@ def property_row(paths: BoundaryPaths) -> dict:
         "merton_share": merton,
         "max_buy_share_above_merton": float(np.max(buy[active] - merton, initial=0.0)),
         "max_sell_share_below_merton": float(np.nanmax(np.append(merton - sell, 0.0))),
+        "max_sell_share_below_merton_buying": float(
+            np.nanmax(np.append(merton - sell[active], 0.0))),
         "last_buy_cutoff": last_buy_cutoff(paths.theta, paths.market),
         "finite_buy_dates_before_cutoff": diagnostics.early_finite_buy_count(paths),
         "first_finite_buy_tau": diagnostics.first_finite_buy_tau(paths),
@@ -76,6 +78,28 @@ def monotonicity_row(low: BoundaryPaths, high: BoundaryPaths) -> dict:
     }
 
 
+def figure_reading_rows(values: dict) -> list[dict]:
+    """Two-decimal values of Figures 1 and 2 against the replication."""
+    rows = []
+    for tau, *zetas in config.PAPER_ZETA_VALUES:
+        for risk, paper in zip(config.RISK_AVERSIONS, zetas):
+            theta = config.ENDPOINT_SPREAD_RATIO
+            rows.append(reporting.comparison_row(
+                "zeta_b (Figure 2)", f"R={risk:g}, theta={theta}, tau={tau}",
+                paper, values[(risk, theta, tau)]["zeta_b"], config.FIGURE_ROUNDING))
+    theta = config.PATH_SPREAD_RATIOS[0]
+    for risk, sells, buys in config.PAPER_TRIGGER_VALUES:
+        for tau, sell, buy in zip(config.PAPER_TRIGGER_TAUS, sells, buys):
+            setting = f"R={risk:g}, theta={theta}, tau={tau}"
+            value = values[(risk, theta, tau)]
+            rows.append(reporting.comparison_row(
+                "sell share (Figure 1)", setting, sell, value["sell_share"],
+                config.FIGURE_ROUNDING))
+            rows.append(reporting.comparison_row(
+                "buy share (Figure 1)", setting, buy, value["buy_share"], config.FIGURE_ROUNDING))
+    return rows
+
+
 def comparison_rows(results: dict) -> list[dict]:
     """Paper values of Section 9.2 and Supplementary Table S4 against the replication."""
     rows = []
@@ -94,6 +118,7 @@ def comparison_rows(results: dict) -> list[dict]:
             "sell share", setting, sell, value["sell_share"], config.PATH_VALUE_ROUNDING))
         rows.append(reporting.comparison_row(
             "buy share", setting, buy, value["buy_share"], config.PATH_VALUE_ROUNDING))
+    rows += figure_reading_rows(values)
     rows.append(reporting.comparison_row(
         "max sell-share difference, coarse vs fine", "full horizon",
         config.PAPER_PATH_SELL_DIFFERENCE,
@@ -158,6 +183,8 @@ def main() -> None:
                 r["max_buy_share_above_merton"] for r in results["properties"]),
             "max_sell_share_below_merton": max(
                 r["max_sell_share_below_merton"] for r in results["properties"]),
+            "max_sell_share_below_merton_buying": max(
+                r["max_sell_share_below_merton_buying"] for r in results["properties"]),
         },
         "exp2_metrics",
     )
