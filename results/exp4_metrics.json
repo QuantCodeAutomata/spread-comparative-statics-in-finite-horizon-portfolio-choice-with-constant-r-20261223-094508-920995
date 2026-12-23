@@ -1,0 +1,20 @@
+{
+  "draws": 240,
+  "retained": 168,
+  "buy_draws": 69,
+  "buy_positive": 0,
+  "buy_maximum": -0.002811860798350163,
+  "sell_draws": 99,
+  "sell_positive": 89,
+  "sell_maximum": 3.5467202508243645e-09,
+  "above_threshold": 0,
+  "sell_max_in_common_no_buy": 9,
+  "sell_max_one_finite": 90,
+  "sell_max_two_finite": 0,
+  "sell_horizons_with_two_finite": 43,
+  "sell_max_in_common_no_buy_estimated": 28,
+  "sell_max_one_finite_estimated": 71,
+  "sell_horizons_with_two_finite_estimates": 36,
+  "refined_cases": 0,
+  "refinement": []
+}

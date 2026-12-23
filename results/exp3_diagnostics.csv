@@ -1,0 +1,4 @@
+risk_aversion,max_merton_violation,max_sell_order_violation,max_buy_order_violation,max_last_buy_gap_years,finite_buy_dates_before_cutoff,common_no_buy_dates,max_sell_difference_in_layer
+0.5,0.000124185151,3.168687535e-12,0,0.001766894077,0,298,8.086864511e-13
+1,7.010199081e-05,5.224087829e-11,0,0.005516894077,0,298,6.49025278e-12
+3,0.0001152933806,5.069217268e-11,0,0.02051689408,0,298,8.701928067e-12

@@ -1,0 +1,30 @@
+{
+  "checks": 30,
+  "passed": 30,
+  "groups": {
+    "homogeneity": {
+      "checks": 3,
+      "passed": 3
+    },
+    "level_marginal": {
+      "checks": 2,
+      "passed": 2
+    },
+    "coupling": {
+      "checks": 7,
+      "passed": 7
+    },
+    "remainder_sign": {
+      "checks": 8,
+      "passed": 8
+    },
+    "barrier": {
+      "checks": 6,
+      "passed": 6
+    },
+    "purchase_elimination": {
+      "checks": 4,
+      "passed": 4
+    }
+  }
+}

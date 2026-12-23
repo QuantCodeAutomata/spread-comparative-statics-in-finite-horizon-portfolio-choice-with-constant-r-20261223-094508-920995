@@ -1,0 +1,11 @@
+__pycache__/
+.pytest_cache/
+.env
+*.parquet
+*.feather
+*.arrow
+*.pkl
+*.npy
+*.npz
+*.h5
+*.html

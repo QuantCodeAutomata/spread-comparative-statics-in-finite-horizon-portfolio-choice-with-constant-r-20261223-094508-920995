@@ -1,0 +1,4 @@
+risk_aversion,leveraged,excess_over_merton_variance,sell_plateau_threshold,critical_spread,tested_spreads_above_threshold,sell_range_on_plateau,sell_shift_first_to_last,sell_shift_last_two,largest_tested_spread_below_threshold,all_buy_boundaries_finite
+0.5,True,0.06,1.094174284,1.127496852,0,,-0.00144068422,-1.915134717e-13,1.07,True
+1,True,0.04,1.061836547,1.127496852,1,,-1.259892191e-10,1.529576465e-11,1.05,True
+3,False,-0.04,1.127496852,1.127496852,0,,7.393530232e-13,2.957079026e-13,1.07,True

@@ -1,0 +1,24 @@
+metric,setting,paper,replication,verdict
+Table 2 sell share,"R=0.5, theta=1.01",4.772,4.772175053,reproduced
+Table 2 buy share,"R=0.5, theta=1.01",2.571,2.571345647,reproduced
+Table 2 sell share,"R=0.5, theta=1.07",4.805,4.805211832,reproduced
+Table 2 buy share,"R=0.5, theta=1.07",1.086,1.085749296,reproduced
+Table 2 sell share,"R=1, theta=1.01",2.083,2.082833898,reproduced
+Table 2 buy share,"R=1, theta=1.01",1.383,1.383156254,reproduced
+Table 2 sell share,"R=1, theta=1.07",2.083,2.082833899,reproduced
+Table 2 buy share,"R=1, theta=1.07",0.557,0.5573201647,reproduced
+Table 2 sell share,"R=3, theta=1.01",0.676,0.6755437809,reproduced
+Table 2 buy share,"R=3, theta=1.01",0.463,0.4628407901,reproduced
+Table 2 sell share,"R=3, theta=1.07",0.676,0.6755437809,reproduced
+Table 2 buy share,"R=3, theta=1.07",0.183,0.1833814231,reproduced
+buy-share compression (%),R=0.5,57.8,57.7750546,reproduced
+buy-share compression (%),R=1,59.7,59.7066374,reproduced
+buy-share compression (%),R=3,60.4,60.37915693,reproduced
+sell-share rise (%),R=0.5,0.7,0.6922792861,reproduced
+largest Merton-bound discrepancy,15 calibrations,0.000124,0.000124185151,reproduced
+largest sell-side order departure,adjacent spreads,8.66e-11,5.224087829e-11,partially reproduced
+largest buy-side order departure,adjacent spreads,0,0,reproduced
+largest last-buy time gap (years),15 calibrations,0.0205,0.02051689408,reproduced
+common no-buy layer dates,R=0.5,298,298,reproduced
+common no-buy layer dates,R=1,298,298,reproduced
+common no-buy layer dates,R=3,298,298,reproduced

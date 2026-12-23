@@ -1,0 +1,4 @@
+risk_aversion,theta_low,theta_high,sell_order_signed_by_theorem,buy_order_signed_by_theorem,max_sell_share_decrease,max_buy_share_increase
+0.5,1.01,1.07,False,True,2.444888736e-11,0
+1,1.01,1.07,True,True,1.333493316e-10,0
+3,1.01,1.07,True,False,2.161282264e-11,0

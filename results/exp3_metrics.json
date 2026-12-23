@@ -1,0 +1,12 @@
+{
+  "max_merton_violation": 0.00012418515102430305,
+  "max_sell_order_violation": 5.2240878289921966e-11,
+  "max_buy_order_violation": 0.0,
+  "max_last_buy_gap_years": 0.020516894077314274,
+  "max_sell_difference_in_no_buy_layer": 8.701928067011977e-12,
+  "common_no_buy_dates": {
+    "R=0.5": 298,
+    "R=1": 298,
+    "R=3": 298
+  }
+}

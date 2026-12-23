@@ -1,0 +1,7 @@
+{
+  "max_sell_change": 0.006870747782126929,
+  "max_buy_change": 0.014231284947193057,
+  "max_complementarity_residual": 0.0011714428853846215,
+  "max_merton_violation": 0.00012418515102430305,
+  "finite_buy_dates_before_cutoff": 0
+}

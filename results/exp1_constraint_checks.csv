@@ -1,0 +1,4 @@
+risk_aversion,theta,buy_share_at_tau,merton_share,sell_share_at_tau,merton_ratio,max_merton_violation_all_dates,last_buy_cutoff,first_finite_buy_tau,finite_buy_dates_before_cutoff
+0.5,1.05,1.440538422,4,4.805211832,-0.75,0.000124185151,0.6098770521,0.61125,0
+1,1.05,0.7543864501,2,2.082833899,-0.5,7.010199081e-05,0.6098770521,0.61375,0
+3,1.05,0.2489692445,0.6666666667,0.6755437809,0.5,0.0001152933806,0.6098770521,0.62375,0

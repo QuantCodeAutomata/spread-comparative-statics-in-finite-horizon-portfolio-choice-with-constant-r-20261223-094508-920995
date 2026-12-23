@@ -1,0 +1,31 @@
+group,name,reference,residual,simplified,passed
+homogeneity,Phi_x,(3.7),"-y**(gamma - 1)*exp(gamma*w(z, t))*Derivative(w(z, t), z) + y**gamma*exp(gamma*w(z, t))*Derivative(w(z, t), z)/y",0,True
+homogeneity,Phi_y,(3.8),"-y**(gamma - 1)*(-z*Derivative(w(z, t), z) + 1)*exp(gamma*w(z, t)) - y**gamma*z*exp(gamma*w(z, t))*Derivative(w(z, t), z)/y + y**gamma*exp(gamma*w(z, t))/y",0,True
+homogeneity,Phi_yy,(3.9),"-y**(gamma - 2)*(gamma*z**2*Derivative(w(z, t), z)**2 + z**2*Derivative(w(z, t), (z, 2)) + (gamma - 1)*(-2*z*Derivative(w(z, t), z) + 1))*exp(gamma*w(z, t)) + y**gamma*(-2*gamma*z*Derivative(w(z, t), z) + gamma + z*(gamma*z*Derivative(w(z, t), z)**2 + z*Derivative(w(z, t), (z, 2)) + 2*Derivative(w(z, t), z)) - 1)*exp(gamma*w(z, t))/y**2",0,True
+level_marginal,power utility,(3.13)-(3.18),"-gamma*sigma**2*z**2*q(z, t)*Derivative(q(z, t), z) - gamma*sigma**2*z*q(z, t)**2 + gamma*sigma**2*(z**2*q(z, t)*Derivative(q(z, t), z) + z*q(z, t)**2) - sigma**2*z*Derivative(q(z, t), z) + z*(m - sigma**2*(1 - gamma))*Derivative(q(z, t), z) - z*(m - sigma**2*(2 - gamma))*Derivative(q(z, t), z) - (q(z, t)**2 + Derivative(q(z, t), z))*exp(-gamma*w(z, t)/(1 - gamma))/q(z, t)**(1/(1 - gamma)) + q(z, t)*exp(-gamma*w(z, t)/(1 - gamma))/q(z, t)**(gamma/(1 - gamma)) + exp(-gamma*w(z, t)/(1 - gamma))*Derivative(q(z, t), z)/(q(z, t)*q(z, t)**(gamma/(1 - gamma)))",0,True
+level_marginal,logarithmic utility,"(3.13)-(3.18), R=1","-sigma**2*z*Derivative(q(z, t), z) - z*(m - 2*sigma**2)*Derivative(q(z, t), z) + z*(m - sigma**2)*Derivative(q(z, t), z)",0,True
+coupling,d/dxi (q_xi*)^(-a) integrand of B_H,Section 5,a*(-end + start)*(end*(1 - xi) + start*xi)**(-a - 1) - a*(-end + start)/((end*(1 - xi) + start*xi)*(end*(1 - xi) + start*xi)**a),0,True
+coupling,a B_H u = q2^(-a) - q1^(-a),Section 5,0,0,True
+coupling,a=0 limit B_H u = log q1 - log q2,Section 5,0,0,True
+coupling,a=0 derivative (B_H u)_z = q1_z/q1 - q2_z/q2,Section 5,0,0,True
+coupling,(B_H u)_z = q1^(-p) q1_z - q2^(-p) q2_z,Section 5,"-q1(z)**(-a - 1)*Derivative(q1(z), z) + q2(z)**(-a - 1)*Derivative(q2(z), z) + (-a*Derivative(q2(z), z)/(q2(z)*q2(z)**a) + a*Derivative(q1(z), z)/(q1(z)*q1(z)**a))/a",0,True
+coupling,C1 difference = e^(-a w2)(H1 - H2) + remainder,(5.5),"-((q1(z)**2 + Derivative(q1(z), z))*q1(z)**(-a - 1) - (q2(z)**2 + Derivative(q2(z), z))*q2(z)**(-a - 1))*exp(-a*w2(z)) - (q1(z)**2 + Derivative(q1(z), z))*(-exp(-a*w2(z)) + exp(-a*w1(z)))*q1(z)**(-a - 1) + (q1(z)**2 + Derivative(q1(z), z))*q1(z)**(-a - 1)*exp(-a*w1(z)) - (q2(z)**2 + Derivative(q2(z), z))*q2(z)**(-a - 1)*exp(-a*w2(z))",0,True
+coupling,e^(-a w2)(H1 - H2) = d/dz(e^(-a w2) B_H u) + e^(-a w2) q1^(-a) u,(5.6),"((q1(z)**2 + Derivative(q1(z), z))*q1(z)**(-a - 1) - (q2(z)**2 + Derivative(q2(z), z))*q2(z)**(-a - 1))*exp(-a*w2(z)) - (q1(z) - q2(z))*exp(-a*w2(z))/q1(z)**a + (q2(z)**(-a) - 1/q1(z)**a)*q2(z)*exp(-a*w2(z)) - (-a*Derivative(q2(z), z)/(q2(z)*q2(z)**a) + a*Derivative(q1(z), z)/(q1(z)*q1(z)**a))*exp(-a*w2(z))/a",0,True
+remainder_sign,gamma<0: a = gamma/(1-gamma),Section 5,0,0,True
+remainder_sign,gamma<0: level factorization,Lemma 5.2,-(exp(delta*k/(k + 1)) - 1)*exp(k*w2/(k + 1)) - exp(k*w2/(k + 1)) + exp(k*(delta + w2)/(k + 1)),0,True
+remainder_sign,gamma<0: R = -(positive factor) * bracket,Lemma 5.2,0,0,True
+remainder_sign,gamma<0: sgn R = sgn gamma,Lemma 5.2,"bracket >= 0 for delta >= 0, hence R <= 0",True,True
+remainder_sign,0<gamma<1: a = gamma/(1-gamma),Section 5,-k + k/((k + 1)*(-k/(k + 1) + 1)),0,True
+remainder_sign,0<gamma<1: level factorization,Lemma 5.2,-(-1 + exp(-delta*k))*exp(-k*w2) + exp(-k*(delta + w2)) - exp(-k*w2),0,True
+remainder_sign,0<gamma<1: R = -(positive factor) * bracket,Lemma 5.2,0,0,True
+remainder_sign,0<gamma<1: sgn R = sgn gamma,Lemma 5.2,"bracket <= 0 for delta >= 0, hence R >= 0",True,True
+barrier,P0(h_j) = (m j - j') h_j^2 - R sigma^2 j^2 h_j^3,(B.2),"-(-R*sigma**2*j(s)**2 + (z + j(s))*(m*j(s) - Derivative(j(s), s)))/(z + j(s))**3 + (-sigma**2*z**2 - sigma**2*z*(1 - R)*j(s) - z*(m - sigma**2*(R + 1))*(z + j(s)) + (z + j(s))**2*(-R*sigma**2 + m) - (z + j(s))*Derivative(j(s), s))/(z + j(s))**3",0,True
+barrier,P0(h_exp(ds)) = R sigma^2 e^(ds) z h^3,Appendix B.2,-R*sigma**2*z*exp(s*(-R*sigma**2 + m))/(z + exp(s*(-R*sigma**2 + m)))**3 + (-sigma**2*z**2*(z + exp(s*(-R*sigma**2 + m)))**3*exp(3*s*(R*sigma**2 - m)) - sigma**2*z*(1 - R)*(z*exp(s*(R*sigma**2 - m)) + 1)**3*exp(s*(-R*sigma**2 + m)) - z*(m - sigma**2*(R + 1))*(z + exp(s*(-R*sigma**2 + m)))*(z*exp(s*(R*sigma**2 - m)) + 1)**3 + (z + exp(s*(-R*sigma**2 + m)))**2*(-R*sigma**2 + m)*(z*exp(s*(R*sigma**2 - m)) + 1)**3 - (z + exp(s*(-R*sigma**2 + m)))*(-R*sigma**2 + m)*(z*exp(s*(R*sigma**2 - m)) + 1)**3*exp(s*(-R*sigma**2 + m)))/((z + exp(s*(-R*sigma**2 + m)))**3*(z*exp(s*(R*sigma**2 - m)) + 1)**3),0,True
+barrier,P0(h_exp(ms)) = -R sigma^2 e^(2ms) h^3,"Appendix B, pre-cutoff barrier",R*sigma**2*exp(2*m*s)/(z + exp(m*s))**3 + (-m*(z + exp(m*s))*exp(m*s) - sigma**2*z**2 - sigma**2*z*(1 - R)*exp(m*s) - z*(m - sigma**2*(R + 1))*(z + exp(m*s)) + (z + exp(m*s))**2*(-R*sigma**2 + m))/(z + exp(m*s))**3,0,True
+barrier,h_j^2 + d h_j/dz = 0,Appendix B.2,0,0,True
+barrier,P(h_j) = P0(h_j) for P(F) = P0(F) + D (F^2 + F_z),Appendix B.2,0,0,True
+barrier,P0(h_exp(ds)) <= 0 for z < 0,Appendix B.2,-R*sigma**2*u*(k + 1)/base**3 <= 0 with z + J > 0,True,True
+purchase_elimination,net sale keeps the stock and saves (theta-1) L of cash,"Theorem 8.1, Step 3",L*theta - L*(theta - 1) - L,0,True
+purchase_elimination,h = x' + theta y' + (theta-1) M,"Theorem 8.1, Step 3",L*theta - M*(theta - 1) - M + theta*y0 - theta*(L - M + y0),0,True
+purchase_elimination,"mixture of (x',y') and (h,0) reproduces the stock holding","Theorem 8.1, Step 3",0,0,True
+purchase_elimination,mixture cash plus w (theta-1) M equals x0,"Theorem 8.1, Step 3",M*y0*(theta - 1)/(L - M + y0) - x0 + y0*(-L*theta + M + x0)/(L - M + y0) + (theta*y0 + x0)*(-y0/(L - M + y0) + 1),0,True
